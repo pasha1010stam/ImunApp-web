@@ -331,12 +331,10 @@ function account() {
 }
 
 function updateHeader() {
-  const signInButton = document.querySelector("#sign-in-button");
+  const helloUser = document.querySelector("#hello-user");
   const aboutButton = document.querySelector("#about-button");
   const settingsButton = document.querySelector("#settings-button");
-  signInButton.textContent = `Hello ${MVP_USER_NAME}`;
-  signInButton.disabled = true;
-  signInButton.onclick = null;
+  helloUser.textContent = `Hello ${MVP_USER_NAME}`;
   aboutButton.hidden = false;
   settingsButton.hidden = false;
   document.querySelector(".bottom-nav").hidden = false;
@@ -354,7 +352,6 @@ function openSignInDialog() {
 document.querySelectorAll("[data-route]").forEach(button => button.addEventListener("click", () => { location.hash = button.dataset.route; }));
 document.querySelector("#settings-button").addEventListener("click", () => { location.hash = "settings"; });
 document.querySelector("#about-button").addEventListener("click", () => { location.hash = "about"; });
-document.querySelector("#sign-in-button").addEventListener("click", () => {});
 document.querySelector("#brand-button").addEventListener("click", () => { location.hash = "today"; });
 document.querySelector("#cancel-sign-in").addEventListener("click", () => document.querySelector("#sign-in-dialog").close());
 document.querySelector("#sign-in-form").addEventListener("submit", async event => {
