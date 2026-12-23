@@ -26,7 +26,7 @@ button { cursor: pointer; }
 .bottom-nav[hidden] { display: none; }
 .brand { border: 0; background: transparent; color: var(--text); display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 20px; }
 .brand-mark { width: 74.8px; height: 74.8px; border-radius: 22px; object-fit: cover; background: var(--purple); }
-#hello-user { white-space: nowrap; font-family: "Nunito Sans", sans-serif; font-weight: 700; }
+#hello-user { white-space: nowrap; font-family: "Nunito Sans", sans-serif; font-size: 22px; font-weight: 800; }
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 .text-button { border: 0; background: var(--purple-soft); color: var(--purple); min-height: 40px; border-radius: 12px; padding: 0 12px; font-weight: 800; }
 .text-button:disabled { cursor: default; opacity: 1; }
@@ -137,7 +137,7 @@ textarea { width: 100%; border: 1px solid #d8d2df; border-radius: 12px; padding:
   main { width: 100%; max-width: 100%; overflow-x: hidden; }
   .topbar { padding-left: 10px; padding-right: 10px; }
   .topbar-actions { gap: 5px; }
-  #hello-user { font-size: 16px; }
+  #hello-user { font-size: 18px; }
   .brand-mark { width: 66px; height: 66px; }
   .quick-summary { grid-template-columns: 1fr 1fr; }
   .quick-summary .secondary { grid-column: 1 / -1; }
