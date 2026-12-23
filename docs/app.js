@@ -209,9 +209,9 @@ function today() {
         <div class="checkin-title"><div><h2>Water</h2><p>${Number(item.water || 0)} L of ${state.goals.water} L</p></div><strong>${waterPercent}%</strong></div>
         <div class="progress"><span style="width:${waterPercent}%"></span></div>
         <div class="quick-actions">
-          <button data-water="${state.preferences.glassSize}" class="secondary">+${state.preferences.glassSize} L</button>
-          <button data-water="0.25" class="secondary">+0.25 L</button>
-          <button data-water="0.5" class="secondary">+0.5 L</button>
+          <button data-water="0.25" class="secondary">1 Cup (0.25 L)</button>
+          <button data-water="0.5" class="secondary">2 Cups (0.5 L)</button>
+          <button data-water="1" class="secondary">4 Cups (1 L)</button>
         </div>
         <form class="inline-form" id="water-form"><label for="water">Custom liters</label><div class="row"><input id="water" name="water" type="number" min="0" step="0.1" value="${item.water || ""}"><button class="primary">Save</button></div></form>
       </article>
