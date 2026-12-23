@@ -101,7 +101,8 @@ input:focus, select:focus { outline: 3px solid color-mix(in srgb, var(--purple) 
 .checkin-title > strong { color: var(--purple); }
 .progress { height: 8px; overflow: hidden; background: #ece8f2; border-radius: 999px; margin: 12px 0; }
 .progress span { display: block; height: 100%; background: var(--purple); border-radius: inherit; }
-.quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.quick-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.quick-actions .secondary { width: 100%; min-height: 48px; }
 .inline-form { margin-top: 12px; }
 .training-form { display: grid; grid-template-columns: 1.5fr .7fr auto; gap: 8px; align-items: end; margin-top: 12px; }
 .training-form .field { margin-top: 0; }
@@ -132,9 +133,19 @@ textarea { width: 100%; border: 1px solid #d8d2df; border-radius: 12px; padding:
 }
 
 @media (max-width: 520px) {
+  body { overflow-x: hidden; }
+  main { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .topbar { padding-left: 10px; padding-right: 10px; }
+  .topbar-actions { gap: 5px; }
+  #hello-user { font-size: 16px; }
+  .brand-mark { width: 60px; height: 60px; }
   .quick-summary { grid-template-columns: 1fr 1fr; }
   .quick-summary .secondary { grid-column: 1 / -1; }
   .training-form { grid-template-columns: 1fr 1fr; }
   .training-form .primary { grid-column: 1 / -1; }
   .quick-actions { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .activity-save { width: 100%; }
+  .metric-tabs { grid-template-columns: 1fr 1fr; }
+  .bottom-nav { width: 100%; }
 }
