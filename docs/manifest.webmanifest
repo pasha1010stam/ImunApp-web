@@ -1,0 +1,13 @@
+{
+  "name": "ImunApp",
+  "short_name": "ImunApp",
+  "description": "Daily health and activity monitoring",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6d28d9",
+  "icons": [
+    { "src": "./icons/app-icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

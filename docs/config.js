@@ -1,0 +1,1 @@
+﻿window.ImunAppConfig = { supabaseUrl: "", supabaseAnonKey: "" };
