@@ -1,6 +1,7 @@
 const STORAGE = "imunapp-data-v1";
 const SETTINGS = "imunapp-settings-v1";
 const ACCOUNT = "imunapp-account-v1";
+const MVP_USER_NAME = "Polina";
 const main = document.querySelector("#main");
 const config = window.ImunAppConfig || {};
 
@@ -144,17 +145,6 @@ function route() {
   const hash = location.hash.replace("#", "") || "today";
   updateHeader();
   const nav = document.querySelector(".bottom-nav");
-  if (!cloudConfigured || !cloudUser) {
-    nav.hidden = true;
-    main.innerHTML = `
-      <section class="card">
-        <h1>Sign in required</h1>
-        <p>${cloudConfigured ? "Sign in to access your ImunApp data." : "ImunApp needs Supabase configuration before accounts can sign in."}</p>
-        <button class="primary" id="signed-out-sign-in">Sign in</button>
-      </section>`;
-    document.querySelector("#signed-out-sign-in")?.addEventListener("click", openSignInDialog);
-    return;
-  }
   nav.hidden = false;
   navActive(hash === "settings" ? "" : hash);
   if (hash === "today") return today();
@@ -344,16 +334,12 @@ function updateHeader() {
   const signInButton = document.querySelector("#sign-in-button");
   const aboutButton = document.querySelector("#about-button");
   const settingsButton = document.querySelector("#settings-button");
-  if (cloudUser) {
-    signInButton.textContent = `Hello ${cloudDisplayName || "User"}`;
-    signInButton.onclick = () => { location.hash = "account"; };
-  } else {
-    signInButton.textContent = "Sign in";
-    signInButton.onclick = openSignInDialog;
-  }
-  aboutButton.hidden = !cloudUser;
-  settingsButton.hidden = !cloudUser;
-  document.querySelector(".bottom-nav").hidden = !cloudUser;
+  signInButton.textContent = `Hello ${MVP_USER_NAME}`;
+  signInButton.disabled = true;
+  signInButton.onclick = null;
+  aboutButton.hidden = false;
+  settingsButton.hidden = false;
+  document.querySelector(".bottom-nav").hidden = false;
 }
 
 function openSignInDialog() {
@@ -368,8 +354,8 @@ function openSignInDialog() {
 document.querySelectorAll("[data-route]").forEach(button => button.addEventListener("click", () => { location.hash = button.dataset.route; }));
 document.querySelector("#settings-button").addEventListener("click", () => { location.hash = "settings"; });
 document.querySelector("#about-button").addEventListener("click", () => { location.hash = "about"; });
-document.querySelector("#sign-in-button").addEventListener("click", () => cloudUser ? (location.hash = "account") : openSignInDialog());
-document.querySelector("#brand-button").addEventListener("click", () => { if (cloudUser) location.hash = "today"; });
+document.querySelector("#sign-in-button").addEventListener("click", () => {});
+document.querySelector("#brand-button").addEventListener("click", () => { location.hash = "today"; });
 document.querySelector("#cancel-sign-in").addEventListener("click", () => document.querySelector("#sign-in-dialog").close());
 document.querySelector("#sign-in-form").addEventListener("submit", async event => {
   event.preventDefault();
