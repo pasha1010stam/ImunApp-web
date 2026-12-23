@@ -27,3 +27,11 @@ Use the Home Screen icon for standalone launch. iOS PWA support varies by iOS/Sa
 - If an installed shortcut shows outdated content or does not get a new icon, remove and re-add it after the GitHub Pages deployment completes.
 - If the page is blank or assets fail, verify the Pages workflow succeeded and clear website data for `pasha1010stam.github.io` before retrying.
 - This PWA is not a native App Store app and should not be assumed to provide Apple Health or every native iOS capability.
+
+## User accounts
+
+The deployed app requires Supabase authentication before application data is displayed. User credentials are stored and verified by Supabase Auth, not in this repository. Profiles and health records should be stored in Supabase PostgreSQL and protected with row-level security.
+
+Only the public Supabase project URL and publishable/anon key are safe to place in `docs/config.js`. Never place a Supabase service-role key in this public repository or in frontend code.
+
+Supabase offers a free tier for development and small MVP use, subject to current limits and terms. The private source repository contains setup/migration information and configuration templates.

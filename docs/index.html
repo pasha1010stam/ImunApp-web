@@ -15,12 +15,13 @@
   <body>
     <div id="app">
       <header class="topbar">
-        <button class="brand" id="brand-button" aria-label="Go to dashboard">
-          <img class="brand-mark" src="./icons/app-icon-1024.png" alt="" /><span>ImunApp</span>
+        <button class="brand" id="brand-button" aria-label="ImunApp">
+          <img class="brand-mark" src="./icons/app-icon-1024.png" alt="ImunApp" />
         </button>
         <div class="topbar-actions">
           <button class="text-button" id="about-button" type="button">About</button>
-          <button class="icon-button" id="settings-button" aria-label="Settings">⚙</button>
+          <button class="text-button" id="sign-in-button" type="button">Sign in</button>
+          <button class="icon-button" id="settings-button" aria-label="Settings" hidden>⚙</button>
         </div>
       </header>
 
@@ -33,7 +34,26 @@
         <button data-route="account">Account</button>
       </nav>
     </div>
+    <dialog id="sign-in-dialog" class="sign-in-dialog">
+      <form id="sign-in-form" method="dialog">
+        <h2>Sign in</h2>
+        <p class="hint">Sign in with your ImunApp account.</p>
+        <div class="field">
+          <label for="sign-in-email">Email</label>
+          <input id="sign-in-email" name="email" type="email" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="sign-in-password">Password</label>
+          <input id="sign-in-password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+        </div>
+        <p id="sign-in-status" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="secondary" id="cancel-sign-in" type="button">Cancel</button>
+          <button class="primary" type="submit">Sign in</button>
+        </div>
+      </form>
+    </dialog>
     <script src="./config.js"></script>
-    <script type="module" src="./app.js?v=3"></script>
+    <script type="module" src="./app.js?v=4"></script>
   </body>
 </html>

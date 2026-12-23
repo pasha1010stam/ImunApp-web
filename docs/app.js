@@ -24,6 +24,7 @@ let settings = load(SETTINGS, defaults.settings);
 
 let supabase = null;
 let cloudUser = null;
+let cloudDisplayName = "";
 const cloudConfigured = Boolean(config.supabaseUrl && config.supabaseAnonKey);
 
 applySettings();
@@ -35,9 +36,22 @@ async function initSupabase() {
     supabase = createClient(config.supabaseUrl, config.supabaseAnonKey);
     const { data } = await supabase.auth.getSession();
     cloudUser = data.session?.user || null;
-    if (cloudUser) await loadCloudData();
+    if (cloudUser) {
+      await loadCloudProfile();
+      await loadCloudData();
+    }
   } catch (error) {
     console.warn("Supabase unavailable", error);
+  }
+}
+
+async function loadCloudProfile() {
+  if (!cloudUser || !supabase) return;
+  const { data, error } = await supabase.from("profiles").select("display_name").eq("id", cloudUser.id).maybeSingle();
+  if (!error && data?.display_name) {
+    cloudDisplayName = data.display_name;
+  } else {
+    cloudDisplayName = cloudUser.user_metadata?.display_name || cloudUser.user_metadata?.full_name || cloudUser.email?.split("@")[0] || "User";
   }
 }
 
@@ -95,7 +109,6 @@ async function loadCloudData() {
   }
   state.records = records;
   save(STORAGE, state);
-  route();
 }
 
 async function syncCloudData() {
@@ -129,6 +142,20 @@ function navActive(route) {
 
 function route() {
   const hash = location.hash.replace("#", "") || "today";
+  updateHeader();
+  const nav = document.querySelector(".bottom-nav");
+  if (!cloudConfigured || !cloudUser) {
+    nav.hidden = true;
+    main.innerHTML = `
+      <section class="card">
+        <h1>Sign in required</h1>
+        <p>${cloudConfigured ? "Sign in to access your ImunApp data." : "ImunApp needs Supabase configuration before accounts can sign in."}</p>
+        <button class="primary" id="signed-out-sign-in">Sign in</button>
+      </section>`;
+    document.querySelector("#signed-out-sign-in")?.addEventListener("click", openSignInDialog);
+    return;
+  }
+  nav.hidden = false;
   navActive(hash === "settings" ? "" : hash);
   if (hash === "today") return today();
   if (hash === "history") return history();
@@ -299,7 +326,7 @@ function account() {
         <p id="account-status" role="status"></p>
       </form>`}`;
   document.querySelector("#sign-out")?.addEventListener("click", async () => {
-    await supabase.auth.signOut(); cloudUser = null; route();
+    await supabase.auth.signOut(); cloudUser = null; cloudDisplayName = ""; location.hash = "today"; route();
   });
   document.querySelector("#account-form")?.addEventListener("submit", async event => {
     event.preventDefault();
@@ -313,10 +340,57 @@ function account() {
   });
 }
 
+function updateHeader() {
+  const signInButton = document.querySelector("#sign-in-button");
+  const aboutButton = document.querySelector("#about-button");
+  const settingsButton = document.querySelector("#settings-button");
+  if (cloudUser) {
+    signInButton.textContent = `Hello ${cloudDisplayName || "User"}`;
+    signInButton.onclick = () => { location.hash = "account"; };
+  } else {
+    signInButton.textContent = "Sign in";
+    signInButton.onclick = openSignInDialog;
+  }
+  aboutButton.hidden = !cloudUser;
+  settingsButton.hidden = !cloudUser;
+  document.querySelector(".bottom-nav").hidden = !cloudUser;
+}
+
+function openSignInDialog() {
+  const dialog = document.querySelector("#sign-in-dialog");
+  document.querySelector("#sign-in-status").textContent = "";
+  if (!cloudConfigured) {
+    document.querySelector("#sign-in-status").textContent = "Supabase configuration is required.";
+  }
+  dialog.showModal();
+}
+
 document.querySelectorAll("[data-route]").forEach(button => button.addEventListener("click", () => { location.hash = button.dataset.route; }));
 document.querySelector("#settings-button").addEventListener("click", () => { location.hash = "settings"; });
 document.querySelector("#about-button").addEventListener("click", () => { location.hash = "about"; });
-document.querySelector("#brand-button").addEventListener("click", () => { location.hash = "today"; });
+document.querySelector("#sign-in-button").addEventListener("click", () => cloudUser ? (location.hash = "account") : openSignInDialog());
+document.querySelector("#brand-button").addEventListener("click", () => { if (cloudUser) location.hash = "today"; });
+document.querySelector("#cancel-sign-in").addEventListener("click", () => document.querySelector("#sign-in-dialog").close());
+document.querySelector("#sign-in-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!cloudConfigured) return;
+  const status = document.querySelector("#sign-in-status");
+  status.textContent = "";
+  const data = new FormData(event.currentTarget);
+  const { error } = await supabase.auth.signInWithPassword({ email: data.get("email"), password: data.get("password") });
+  if (error) {
+    status.textContent = error.message;
+    return;
+  }
+  const session = await supabase.auth.getSession();
+  cloudUser = session.data.session?.user || null;
+  if (cloudUser) {
+    await loadCloudProfile();
+    await loadCloudData();
+  }
+  document.querySelector("#sign-in-dialog").close();
+  route();
+});
 window.addEventListener("hashchange", route);
 initSupabase().finally(route);
 
