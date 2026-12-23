@@ -353,27 +353,6 @@ document.querySelectorAll("[data-route]").forEach(button => button.addEventListe
 document.querySelector("#settings-button").addEventListener("click", () => { location.hash = "settings"; });
 document.querySelector("#about-button").addEventListener("click", () => { location.hash = "about"; });
 document.querySelector("#brand-button").addEventListener("click", () => { location.hash = "today"; });
-document.querySelector("#cancel-sign-in").addEventListener("click", () => document.querySelector("#sign-in-dialog").close());
-document.querySelector("#sign-in-form").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!cloudConfigured) return;
-  const status = document.querySelector("#sign-in-status");
-  status.textContent = "";
-  const data = new FormData(event.currentTarget);
-  const { error } = await supabase.auth.signInWithPassword({ email: data.get("email"), password: data.get("password") });
-  if (error) {
-    status.textContent = error.message;
-    return;
-  }
-  const session = await supabase.auth.getSession();
-  cloudUser = session.data.session?.user || null;
-  if (cloudUser) {
-    await loadCloudProfile();
-    await loadCloudData();
-  }
-  document.querySelector("#sign-in-dialog").close();
-  route();
-});
 window.addEventListener("hashchange", route);
 initSupabase().finally(route);
 
